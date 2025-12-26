@@ -1,0 +1,20 @@
+# .gitlab-ci.yml
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "main"'
+
+stages:
+  - build
+
+build_job:
+  stage: build
+  tags:
+    - saas-linux-small-amd64
+  image: eclipse-temurin:21-jdk
+  script:
+    - chmod +x ./mvnw
+    - ./mvnw clean package -DskipTests
+  artifacts:
+    paths:
+      - ./target/*.jar
+    expire_in: 1 week
